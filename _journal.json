@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796441207253,
+      "tag": "0000_jobs_profiles_drafts",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796441902115,
+      "tag": "0001_finder_search_saved_applications_recruiter",
+      "breakpoints": true
+    }
+  ]
+}

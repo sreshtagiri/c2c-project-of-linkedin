@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C2C Career Finder — Jobs, Applications &amp; Recruiter Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== Top navigation ===== -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="#dashboard" class="brand">
+        <span class="logo">C2C</span>
+        <span class="brand-text">Career Finder</span>
+      </a>
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="navLinks" class="nav-links" aria-label="Main navigation">
+        <a href="#dashboard" data-nav="dashboard">Home</a>
+        <a href="#search" data-nav="search">Search Jobs</a>
+        <a href="#seekerDashboard" id="navSeekerDash" class="hidden" data-nav="seekerDashboard">Dashboard</a>
+        <a href="#saved" id="navSaved" class="hidden" data-nav="saved">Saved</a>
+        <a href="#applications" id="navApplications" class="hidden" data-nav="applications">Applications</a>
+        <a href="#recruiter" id="navRecruiter" class="hidden" data-nav="recruiter">Recruiter Hub</a>
+        <a href="#drafts" id="navDrafts" class="hidden" data-nav="drafts">Drafts</a>
+        <div class="nav-actions">
+          <span id="roleBadge" class="role-badge hidden"></span>
+          <button id="profileBtn" class="btn btn-small btn-ghost-light hidden" type="button">Profile</button>
+          <button id="loginBtn" class="btn btn-small btn-accent" type="button">Login / Register</button>
+          <button id="logoutBtn" class="btn btn-small btn-ghost-light hidden" type="button">Log out</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ===== Landing Hero & Live Stats ===== -->
+    <section id="dashboard" class="hero">
+      <div class="hero-content">
+        <span class="hero-eyebrow">C2C · W2 · Full-Time Career Platform</span>
+        <h1>Find Verified Tech Roles &amp; Connect Directly with Recruiters</h1>
+        <p class="hero-subtitle">Search real-time C2C, W2, and Full-Time opportunities by skills, experience, and salary. Track every application stage or manage candidate pipelines in one unified workspace.</p>
+        <div class="hero-cta">
+          <a href="#search" id="heroCtaBrowse" class="btn btn-white">Explore Open Roles</a>
+          <button id="heroCtaRecruiter" class="btn btn-outline-white" type="button">Post a Job as Recruiter</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span id="totalJobs">0</span><small>Active listings</small></div>
+        <div class="stat"><span id="matchingJobs">0</span><small>Matching jobs</small></div>
+        <div class="stat"><span id="demoJobs">0</span><small>Sample listings</small></div>
+        <div class="stat private seeker-only hidden"><span id="savedCount">0</span><small>Saved jobs</small></div>
+        <div class="stat private seeker-only hidden"><span id="applicationCount">0</span><small>Applications</small></div>
+        <div class="stat private seeker-only hidden"><span id="pendingCount">0</span><small>Pending</small></div>
+        <div class="stat private seeker-only hidden"><span id="interviewCount">0</span><small>Interviews</small></div>
+      </div>
+
+      <div class="feature-strip">
+        <div class="feature-item">
+          <div class="feature-icon">🔍</div>
+          <div>
+            <strong>Smart Multi-Filter Search</strong>
+            <p>Filter by title, skills, location, job type, experience, and salary with instant sorting.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📊</div>
+          <div>
+            <strong>End-to-End Status Timeline</strong>
+            <p>Track applications through Applied, Pending, Interview, Selected, or Rejected.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">💼</div>
+          <div>
+            <strong>Dedicated Recruiter Hub</strong>
+            <p>Post openings, manage listings securely, and review applicant statuses in real time.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="notice">Note: Listings labeled <strong>Sample / Demo</strong> are fictional placeholder data for demonstration. Recruiter-posted listings are stored separately in the database.</p>
+    </section>
+
+    <!-- ===== Search and Filters ===== -->
+    <section id="search" class="panel search-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Search &amp; Filter Opportunities</h2>
+          <p class="hint">Combine keyword, skills, job type, location, experience, and salary filters.</p>
+        </div>
+        <button id="clearBtn" class="btn btn-light btn-small" type="button">Reset Filters</button>
+      </div>
+
+      <label for="keyword">Search by job title, skills, company, or location</label>
+      <div class="search-row">
+        <input id="keyword" maxlength="200" type="search" placeholder="e.g. Java Developer, React, Dallas, Bluepeak, C2C" />
+      </div>
+      <div class="chips" id="chips" aria-label="Quick search tags"></div>
+
+      <div class="filter-grid">
+        <div>
+          <label for="locationFilter">Location</label>
+          <input id="locationFilter" type="search" maxlength="150" placeholder="City, state, or remote" />
+        </div>
+        <div>
+          <label for="skillsFilter">Skills (comma-separated)</label>
+          <input id="skillsFilter" type="search" maxlength="200" placeholder="e.g. Java, Spring Boot, AWS" />
+        </div>
+        <div>
+          <label for="jobTypeFilter">Job Type</label>
+          <select id="jobTypeFilter">
+            <option value="all">All job types</option>
+            <option value="C2C">C2C</option>
+            <option value="W2">W2</option>
+            <option value="Full-Time">Full-Time</option>
+            <option value="Contract">Contract</option>
+          </select>
+        </div>
+        <div>
+          <label for="experienceFilter">Your experience (years)</label>
+          <input id="experienceFilter" type="number" min="0" max="60" placeholder="Any experience" />
+        </div>
+        <div>
+          <label for="salaryFilter">Minimum annual salary (USD)</label>
+          <input id="salaryFilter" type="number" min="0" max="10000000" placeholder="Any salary" />
+        </div>
+        <div>
+          <label for="sourceFilter">Listing source</label>
+          <select id="sourceFilter">
+            <option value="all">All listings</option>
+            <option value="real">Recruiter-posted only</option>
+            <option value="demo">Sample / Demo only</option>
+          </select>
+        </div>
+        <div>
+          <label for="sortFilter">Sort by</label>
+          <select id="sortFilter">
+            <option value="latest">Latest jobs</option>
+            <option value="relevance">Relevance</option>
+            <option value="salary_desc">Highest salary</option>
+          </select>
+        </div>
+        <div class="checkbox-cell">
+          <label class="check"><input type="checkbox" id="usOnly" /> US locations only</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Job Listings ===== -->
+    <section id="jobs">
+      <p id="globalMsg" role="status" class="status-banner hidden"></p>
+      <div id="jobsError" class="error-box hidden" role="alert">
+        <div>
+          <strong>Unable to load job listings</strong>
+          <p id="jobsErrorText">Please check your connection and try again.</p>
+        </div>
+        <button id="retryJobsBtn" class="btn btn-small" type="button">Retry</button>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h2>Job Listings</h2>
+          <p id="resultsSummary" class="hint">Showing available opportunities</p>
+        </div>
+      </div>
+
+      <div id="loading" class="grid" aria-label="Loading jobs">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+
+      <div id="jobList" class="grid"></div>
+      <div id="pagination" class="pagination hidden" aria-label="Job listings pagination">
+        <button id="prevPageBtn" class="btn btn-light btn-small" type="button">← Previous</button>
+        <span id="pageIndicator" class="hint">Page 1 of 1</span>
+        <button id="nextPageBtn" class="btn btn-light btn-small" type="button">Next →</button>
+      </div>
+
+      <div id="noResults" class="empty-state hidden">
+        <div class="empty-icon">🔎</div>
+        <h3>No matching jobs found</h3>
+        <p>Try broadening your keyword, lowering the salary threshold, or clearing active filters.</p>
+        <button id="resetEmptyBtn" class="btn btn-light" type="button">Clear All Filters</button>
+      </div>
+    </section>
+
+    <!-- ===== Job Seeker Dashboard ===== -->
+    <section id="seekerDashboard" class="private hidden">
+      <div class="section-heading">
+        <div>
+          <h2>Job Seeker Dashboard</h2>
+          <p class="hint">Overview of your saved opportunities, application pipeline, and recent activity.</p>
+        </div>
+        <div class="actions-inline">
+          <a href="#search" class="btn btn-light btn-small">Find More Jobs</a>
+          <a href="#profile" class="btn btn-small">Update Profile</a>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Total Applications</span>
+          <strong id="dashTotalApps" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Saved Jobs</span>
+          <strong id="dashSavedJobs" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card kpi-amber">
+          <span class="kpi-label">Pending Review</span>
+          <strong id="dashPendingApps" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card kpi-indigo">
+          <span class="kpi-label">Interviews</span>
+          <strong id="dashInterviews" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card kpi-green">
+          <span class="kpi-label">Selected</span>
+          <strong id="dashSelectedApps" class="kpi-value">0</strong>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="section-heading">
+          <h3>Recent Application Activity</h3>
+          <a href="#applications" class="link-primary">View full tracker →</a>
+        </div>
+        <div id="recentActivityList" class="activity-list"></div>
+        <div id="noRecentActivity" class="empty-state compact">
+          <p>No recent application activity yet. Apply to or track a job to see your timeline here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Saved Jobs ===== -->
+    <section id="saved" class="private hidden">
+      <div class="section-heading">
+        <div>
+          <h2>Saved Jobs</h2>
+          <p class="hint">Bookmarked roles you want to revisit or apply to later.</p>
+        </div>
+        <a href="#search" class="btn btn-light btn-small">Browse Jobs</a>
+      </div>
+      <div id="savedList" class="grid"></div>
+      <div id="noSaved" class="empty-state hidden">
+        <div class="empty-icon">🔖</div>
+        <h3>No saved jobs yet</h3>
+        <p>Bookmark any role from the job board to keep it handy here.</p>
+        <a href="#search" class="btn btn-light">Explore Jobs</a>
+      </div>
+    </section>
+
+    <!-- ===== Application Tracking ===== -->
+    <section id="applications" class="private hidden">
+      <div class="section-heading">
+        <div>
+          <h2>Application Tracking</h2>
+          <p class="hint">Track your progress across Applied, Pending, Interview, Selected, and Rejected stages.</p>
+        </div>
+        <div class="inline-filter">
+          <label for="appStatusFilter" class="sr-only">Filter applications by status</label>
+          <select id="appStatusFilter">
+            <option value="all">All statuses</option>
+            <option value="Applied">Applied</option>
+            <option value="Pending">Pending</option>
+            <option value="Interview">Interview</option>
+            <option value="Selected">Selected</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+      </div>
+      <div id="applicationList" class="grid"></div>
+      <div id="noApplications" class="empty-state hidden">
+        <div class="empty-icon">📋</div>
+        <h3>No tracked applications yet</h3>
+        <p>Click “Apply / Track” on any job listing to start tracking your progress.</p>
+        <a href="#search" class="btn btn-light">Browse Open Roles</a>
+      </div>
+    </section>
+
+    <!-- ===== Recruiter Dashboard ===== -->
+    <section id="recruiter" class="private hidden">
+      <div class="section-heading">
+        <div>
+          <h2>Recruiter Dashboard</h2>
+          <p class="hint">Manage your job postings and update applicant statuses securely.</p>
+        </div>
+        <button id="postJobBtn" class="btn" type="button">+ Post New Job</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Jobs Posted</span>
+          <strong id="recTotalJobs" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Applications Received</span>
+          <strong id="recTotalApps" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card kpi-indigo">
+          <span class="kpi-label">In Interview</span>
+          <strong id="recInterviewApps" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card kpi-green">
+          <span class="kpi-label">Selected</span>
+          <strong id="recSelectedApps" class="kpi-value">0</strong>
+        </div>
+      </div>
+
+      <h3 class="subsection-title">Your Job Listings</h3>
+      <div id="ownedList" class="grid"></div>
+      <div id="noOwned" class="empty-state hidden">
+        <div class="empty-icon">💼</div>
+        <h3>No job listings posted yet</h3>
+        <p>Create your first job listing to start receiving applications from candidates.</p>
+        <button class="btn" type="button" onclick="document.getElementById('postJobBtn').click()">Post Your First Job</button>
+      </div>
+
+      <div class="panel applicants-panel">
+        <div class="section-heading">
+          <div>
+            <h3>Applicant Management</h3>
+            <p class="hint">Review candidates who applied to your listings and update their hiring stage.</p>
+          </div>
+          <div class="inline-filters">
+            <select id="applicantJobFilter" aria-label="Filter applicants by job">
+              <option value="all">All posted jobs</option>
+            </select>
+            <select id="applicantStatusFilter" aria-label="Filter applicants by status">
+              <option value="all">All statuses</option>
+              <option value="Applied">Applied</option>
+              <option value="Pending">Pending</option>
+              <option value="Interview">Interview</option>
+              <option value="Selected">Selected</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+        </div>
+        <p id="applicantError" class="hint error-text hidden" role="alert"></p>
+        <div id="applicantList" class="applicant-list"></div>
+        <div id="noApplicants" class="empty-state compact hidden">
+          <p>No applications found for your posted jobs yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Saved Email Drafts ===== -->
+    <section id="drafts" class="private hidden">
+      <div class="section-heading">
+        <div>
+          <h2>My Saved Drafts</h2>
+          <p class="hint">Personalized recruiter outreach emails saved from job listings.</p>
+        </div>
+      </div>
+      <div id="draftList" class="grid"></div>
+      <div id="noDrafts" class="empty-state hidden">
+        <div class="empty-icon">✉️</div>
+        <h3>No saved drafts yet</h3>
+        <p>Open any job’s details to generate and save a personalized recruiter email draft.</p>
+      </div>
+    </section>
+
+    <!-- ===== Profile ===== -->
+    <section id="profilePage" class="private hidden">
+      <div class="section-heading">
+        <div>
+          <h2>My Profile</h2>
+          <p class="hint">Keep your contact details up to date for recruiter outreach and applications.</p>
+        </div>
+      </div>
+      <div class="panel profile-card">
+        <form id="profileForm" class="profile-form">
+          <div class="filter-grid">
+            <div>
+              <label for="pName">Display name</label>
+              <input id="pName" maxlength="100" required />
+            </div>
+            <div>
+              <label for="pEmail">Account email</label>
+              <input id="pEmail" type="email" readonly />
+            </div>
+            <div>
+              <label for="pRoleDisplay">Account role</label>
+              <input id="pRoleDisplay" type="text" readonly />
+            </div>
+            <div>
+              <label for="pPhone">Phone (optional)</label>
+              <input id="pPhone" type="tel" maxlength="30" placeholder="+1 (555) 123-4567" />
+            </div>
+          </div>
+          <label for="pLinkedin">LinkedIn profile URL (optional)</label>
+          <input id="pLinkedin" type="url" maxlength="500" placeholder="https://www.linkedin.com/in/your-name" />
+          <div class="actions">
+            <button type="submit" class="btn">Save Profile</button>
+          </div>
+          <p id="profileMsg" class="hint" role="status"></p>
+        </form>
+        <div class="resume-box">
+          <h3>Resume (Optional)</h3>
+          <p class="hint">Upload a PDF, DOC, or DOCX resume (max 5 MB) to keep on your profile.</p>
+          <p id="resumeStatus" class="hint">No resume uploaded yet.</p>
+          <div class="resume-controls">
+            <input id="pResumeFile" type="file" accept=".pdf,.doc,.docx" />
+            <button id="uploadResumeBtn" class="btn btn-light btn-small" type="button">Upload Resume</button>
+            <button id="removeResumeBtn" class="btn btn-danger btn-small hidden" type="button">Remove</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Job Details Modal ===== -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button id="closeModal" class="close" type="button" aria-label="Close">&times;</button>
+      <div id="modalContent"></div>
+
+      <div class="modal-actions-bar">
+        <button id="modalApplyBtn" class="btn" type="button">Apply / Track Application</button>
+        <button id="modalSaveBtn" class="btn btn-light" type="button">Save Job</button>
+      </div>
+
+      <div class="draft-box">
+        <h3>Recruiter Outreach Email Draft</h3>
+        <p class="hint">Review and customize before sending. Nothing is sent automatically.</p>
+        <p class="hint" id="profileHint">Tip: log in and complete your profile to auto-fill your name and contact details.</p>
+        <label for="emailSubject">Subject</label>
+        <input id="emailSubject" type="text" maxlength="200" required />
+        <label for="emailBody">Message</label>
+        <textarea id="emailBody" maxlength="10000" rows="8"></textarea>
+        <div class="actions">
+          <button id="generateBtn" class="btn btn-light" type="button">Regenerate Draft</button>
+          <button id="copyBtn" class="btn btn-light" type="button">Copy Email</button>
+          <a id="mailtoBtn" class="btn" href="#">Open in Email App</a>
+          <button id="saveDraftBtn" class="btn btn-light" type="button">Save Draft</button>
+        </div>
+        <p id="copyMsg" class="hint" role="status"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Login / Register Modal ===== -->
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <form id="authForm" class="modal-box small">
+      <button type="button" class="close" data-close="authModal" aria-label="Close">&times;</button>
+      <h2 id="authTitle">Login</h2>
+      <p class="hint" id="authSubtitle">Sign in to save jobs, track applications, or post openings.</p>
+      <div id="nameField" class="hidden">
+        <label for="authName">Full name</label>
+        <input id="authName" type="text" maxlength="100" autocomplete="name" placeholder="Jane Doe" />
+        <label for="authRole">Account role</label>
+        <select id="authRole">
+          <option value="job_seeker">Job Seeker — search &amp; track applications</option>
+          <option value="recruiter">Recruiter — post jobs &amp; manage applicants</option>
+        </select>
+      </div>
+      <label for="authEmail">Email</label>
+      <input id="authEmail" type="email" maxlength="255" autocomplete="email" required placeholder="you@example.com" />
+      <label for="authPassword">Password</label>
+      <input id="authPassword" type="password" minlength="6" maxlength="128" autocomplete="current-password" required placeholder="••••••••" />
+      <div class="actions"><button type="submit" id="authSubmit" class="btn btn-full">Login</button></div>
+      <p class="hint auth-switch"><a href="#" id="toggleAuth">New here? Create an account</a></p>
+      <p id="authMsg" class="hint" role="status"></p>
+      <button id="resendVerifyBtn" class="btn btn-light btn-small btn-full hidden" type="button" style="margin-top:8px;">Resend Verification Email</button>
+    </form>
+  </div>
+
+  <!-- ===== Post / Edit Job Modal ===== -->
+  <div id="jobModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="jobFormTitle">
+    <form id="jobForm" class="modal-box">
+      <button type="button" class="close" data-close="jobModal" aria-label="Close">&times;</button>
+      <h2 id="jobFormTitle">Post Job</h2>
+      <div class="filter-grid">
+        <div><label for="jTitle">Job title</label><input id="jTitle" maxlength="150" required placeholder="e.g. Senior Java Developer" /></div>
+        <div><label for="jCompany">Company</label><input id="jCompany" maxlength="150" required placeholder="e.g. Acme Tech" /></div>
+        <div><label for="jLocation">Location</label><input id="jLocation" maxlength="150" required placeholder="e.g. Austin, TX or Remote" /></div>
+        <div><label for="jCountry">Country</label><select id="jCountry"><option value="USA">United States</option><option value="Canada">Canada</option><option value="UK">United Kingdom</option><option value="India">India</option><option value="Other">Other</option></select></div>
+        <div><label for="jType">Job type</label><select id="jType"><option>C2C</option><option>W2</option><option>Full-Time</option><option>Contract</option></select></div>
+        <div><label for="jSkills">Skills (comma-separated)</label><input id="jSkills" maxlength="2400" placeholder="Java, Spring Boot, AWS" /></div>
+        <div><label for="jExperience">Required experience (years)</label><input id="jExperience" type="number" min="0" max="60" placeholder="e.g. 5" /></div>
+        <div><label for="jSalaryMin">Annual salary minimum (USD)</label><input id="jSalaryMin" type="number" min="0" max="10000000" placeholder="e.g. 110000" /></div>
+        <div><label for="jSalaryMax">Annual salary maximum (USD)</label><input id="jSalaryMax" type="number" min="0" max="10000000" placeholder="e.g. 145000" /></div>
+      </div>
+      <label for="jDescription">Job description &amp; requirements</label>
+      <textarea id="jDescription" rows="5" maxlength="10000" required placeholder="Describe responsibilities, required tech stack, and contract/work terms..."></textarea>
+      <div class="filter-grid">
+        <div><label for="jRecruiter">Recruiter name</label><input id="jRecruiter" maxlength="100" required /></div>
+        <div><label for="jRecruiterCompany">Recruiter company</label><input id="jRecruiterCompany" maxlength="150" required /></div>
+        <div><label for="jEmail">Recruiter email</label><input id="jEmail" type="email" maxlength="255" required /></div>
+        <div><label for="jPhone">Recruiter phone (optional)</label><input id="jPhone" type="tel" maxlength="30" /></div>
+        <div><label for="jLinkedin">Recruiter LinkedIn URL (optional)</label><input id="jLinkedin" type="url" maxlength="500" placeholder="https://www.linkedin.com/in/..." /></div>
+      </div>
+      <label class="check"><input id="jAuthorized" type="checkbox" required /> I am authorized to post this job and share these recruiter contacts.</label>
+      <div class="actions"><button type="submit" class="btn">Save Listing</button></div>
+      <p id="jobFormMsg" class="hint" role="status"></p>
+    </form>
+  </div>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="brand"><span class="logo">C2C</span> Career Finder</div>
+        <p>Modern C2C, W2, and Full-Time job discovery, application tracking, and recruiter pipeline management.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <strong>Platform</strong>
+          <a href="#dashboard">Home</a>
+          <a href="#search">Search Jobs</a>
+          <a href="#jobs">Job Listings</a>
+        </div>
+        <div>
+          <strong>Transparency</strong>
+          <span>Sample/Demo listings are clearly labeled as fictional.</span>
+          <span>Not affiliated with LinkedIn.</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 C2C Career Finder. Built for full-stack portfolio demonstration.</span>
+    </div>
+  </footer>
+
+  <!-- Database + login library (Lovable Cloud) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
